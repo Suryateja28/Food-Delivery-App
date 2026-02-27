@@ -11,7 +11,7 @@ export default function AdminLayout({ children }) {
     const links = [
         { to: '/admin/dashboard', label: 'Dashboard', icon: <MdDashboard /> },
         { to: '/admin/restaurants', label: 'Restaurants', icon: <MdFastfood /> },
-        { to: '/admin/orders', label: 'Orders', icon: <MdListAlt /> },
+        { to: '/admin/orders', label: 'Manage Orders', icon: <MdListAlt /> },
     ];
 
     const handleLogout = () => {
@@ -20,47 +20,51 @@ export default function AdminLayout({ children }) {
     };
 
     return (
-        <div className="flex min-h-screen bg-surface-dark">
+        <div className="flex min-h-screen bg-surface text-text transition-colors duration-300">
             {/* Sidebar */}
-            <aside className="w-64 bg-secondary text-white flex flex-col shadow-xl">
-                <div className="p-6 border-b border-white/10">
-                    <Link to="/admin/dashboard" className="flex items-center gap-2 no-underline">
-                        <MdRestaurant className="text-primary text-2xl" />
-                        <span className="text-xl font-extrabold text-white">ZomatoPro</span>
+            <aside className="w-72 bg-card border-r border-border flex flex-col shadow-2xl sticky top-0 h-screen">
+                <div className="p-8 border-b border-border">
+                    <Link to="/admin/dashboard" className="flex flex-col items-center no-underline leading-none">
+                        <span className="text-primary font-black text-3xl italic tracking-tighter">Zomato</span>
+                        <span className="text-[10px] font-bold tracking-widest uppercase text-text/60 -mt-1">Pro Admin</span>
                     </Link>
-                    <p className="text-xs text-white/50 mt-1">Admin Panel</p>
                 </div>
-                <nav className="flex-1 p-4 flex flex-col gap-1">
+
+                <nav className="flex-1 p-6 flex flex-col gap-2">
                     {links.map(link => (
                         <Link
                             key={link.to}
                             to={link.to}
-                            className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all no-underline
+                            className={`flex items-center gap-4 px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all no-underline
                 ${location.pathname.startsWith(link.to)
-                                    ? 'bg-primary text-white shadow-md'
-                                    : 'text-white/70 hover:bg-white/10 hover:text-white'
+                                    ? 'bg-primary text-white shadow-xl shadow-primary/20 scale-105'
+                                    : 'text-text-muted hover:bg-surface-soft hover:text-text'
                                 }`}
                         >
-                            <span className="text-lg">{link.icon}</span>
+                            <span className="text-xl">{link.icon}</span>
                             {link.label}
                         </Link>
                     ))}
                 </nav>
-                <div className="p-4 border-t border-white/10">
+
+                <div className="p-6 border-t border-border">
                     <button
                         onClick={handleLogout}
-                        className="flex items-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:bg-white/10 hover:text-white transition-all cursor-pointer border-none bg-transparent"
+                        className="flex items-center gap-4 w-full px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest text-text-muted hover:bg-red-500/10 hover:text-red-500 transition-all cursor-pointer border-none bg-transparent"
                     >
-                        <MdLogout className="text-lg" />
+                        <MdLogout className="text-xl" />
                         Logout
                     </button>
                 </div>
             </aside>
 
             {/* Main Content */}
-            <main className="flex-1 p-8 overflow-y-auto">
-                {children}
+            <main className="flex-1 p-10 overflow-y-auto">
+                <div className="max-w-6xl mx-auto">
+                    {children}
+                </div>
             </main>
         </div>
+
     );
 }

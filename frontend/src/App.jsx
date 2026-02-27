@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { ProtectedRoute, AdminRoute } from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 
@@ -24,51 +25,53 @@ import ManageOrders from './pages/admin/ManageOrders';
 
 function UserLayout({ children }) {
   return (
-    <>
+    <div className="bg-surface min-h-screen text-text transition-colors duration-300">
       <Navbar />
       {children}
-    </>
+    </div>
   );
 }
 
 function App() {
   return (
-    <AuthProvider>
-      <CartProvider>
-        <Toaster position="top-center" toastOptions={{ duration: 3000 }} />
-        <Routes>
-          {/* User Routes */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/" element={<UserLayout><Home /></UserLayout>} />
-          <Route path="/restaurant/:id" element={<UserLayout><RestaurantMenu /></UserLayout>} />
-          <Route path="/cart" element={
-            <ProtectedRoute><UserLayout><Cart /></UserLayout></ProtectedRoute>
-          } />
-          <Route path="/checkout" element={
-            <ProtectedRoute><UserLayout><Checkout /></UserLayout></ProtectedRoute>
-          } />
-          <Route path="/orders" element={
-            <ProtectedRoute><UserLayout><Orders /></UserLayout></ProtectedRoute>
-          } />
+    <ThemeProvider>
+      <AuthProvider>
+        <CartProvider>
+          <Toaster position="top-center" toastOptions={{ duration: 3000 }} />
+          <Routes>
+            {/* User Routes */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/" element={<UserLayout><Home /></UserLayout>} />
+            <Route path="/restaurant/:id" element={<UserLayout><RestaurantMenu /></UserLayout>} />
+            <Route path="/cart" element={
+              <ProtectedRoute><UserLayout><Cart /></UserLayout></ProtectedRoute>
+            } />
+            <Route path="/checkout" element={
+              <ProtectedRoute><UserLayout><Checkout /></UserLayout></ProtectedRoute>
+            } />
+            <Route path="/orders" element={
+              <ProtectedRoute><UserLayout><Orders /></UserLayout></ProtectedRoute>
+            } />
 
-          {/* Admin Routes */}
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={
-            <AdminRoute><AdminDashboard /></AdminRoute>
-          } />
-          <Route path="/admin/restaurants" element={
-            <AdminRoute><ManageRestaurants /></AdminRoute>
-          } />
-          <Route path="/admin/restaurants/:id/foods" element={
-            <AdminRoute><ManageFoods /></AdminRoute>
-          } />
-          <Route path="/admin/orders" element={
-            <AdminRoute><ManageOrders /></AdminRoute>
-          } />
-        </Routes>
-      </CartProvider>
-    </AuthProvider>
+            {/* Admin Routes */}
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/dashboard" element={
+              <AdminRoute><AdminDashboard /></AdminRoute>
+            } />
+            <Route path="/admin/restaurants" element={
+              <AdminRoute><ManageRestaurants /></AdminRoute>
+            } />
+            <Route path="/admin/restaurants/:id/foods" element={
+              <AdminRoute><ManageFoods /></AdminRoute>
+            } />
+            <Route path="/admin/orders" element={
+              <AdminRoute><ManageOrders /></AdminRoute>
+            } />
+          </Routes>
+        </CartProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

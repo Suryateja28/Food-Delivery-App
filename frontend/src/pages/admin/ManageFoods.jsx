@@ -88,7 +88,7 @@ export default function ManageFoods() {
     return (
         <AdminLayout>
             <div className="mb-4">
-                <Link to="/admin/restaurants" className="inline-flex items-center gap-1 text-text-light hover:text-primary text-sm no-underline">
+                <Link to="/admin/restaurants" className="inline-flex items-center gap-1 text-text-muted hover:text-primary text-sm no-underline transition-colors">
                     <FiArrowLeft /> Back to Restaurants
                 </Link>
             </div>
@@ -108,8 +108,8 @@ export default function ManageFoods() {
 
             {/* Form Modal */}
             {showForm && (
-                <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-2xl w-full max-w-lg p-6 shadow-2xl">
+                <div className="fixed inset-0 bg-surface/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                    <div className="bg-card rounded-2xl w-full max-w-lg p-6 shadow-2xl border border-border">
                         <div className="flex items-center justify-between mb-4">
                             <h2 className="text-lg font-bold text-text">{editing ? 'Edit Food Item' : 'Add Food Item'}</h2>
                             <button onClick={resetForm} className="text-text-muted hover:text-text cursor-pointer border-none bg-transparent"><FiX className="text-xl" /></button>
@@ -120,7 +120,7 @@ export default function ManageFoods() {
                                 <input
                                     type="text" placeholder="Food Name" required
                                     value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
-                                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                    className="w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
                                 />
                             </div>
 
@@ -136,7 +136,7 @@ export default function ManageFoods() {
                                     <input
                                         type="text" placeholder="Or paste Image URL"
                                         value={form.image} onChange={e => setForm({ ...form, image: e.target.value })}
-                                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                        className="w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
                                     />
                                 </div>
                             </div>
@@ -147,7 +147,7 @@ export default function ManageFoods() {
                                     <input
                                         type="number" placeholder="Price" required min="0" step="1"
                                         value={form.price} onChange={e => setForm({ ...form, price: e.target.value })}
-                                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                        className="w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
                                     />
                                 </div>
                                 <div>
@@ -155,7 +155,7 @@ export default function ManageFoods() {
                                     <input
                                         type="text" placeholder="Category"
                                         value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}
-                                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                        className="w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
                                     />
                                 </div>
                             </div>
@@ -181,18 +181,18 @@ export default function ManageFoods() {
             {/* Food Items Grid */}
             {foods.length === 0 ? (
                 <div className="text-center py-16">
-                    <MdRestaurant className="text-text-muted text-5xl mx-auto mb-3" />
+                    <MdRestaurant className="text-text-muted opacity-30 text-5xl mx-auto mb-3" />
                     <p className="text-text-muted">No food items yet. Add your first item!</p>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {foods.map(f => (
-                        <div key={f._id} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                            <div className="h-32 bg-surface-dark overflow-hidden">
+                        <div key={f._id} className="bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border">
+                            <div className="h-32 bg-surface-soft overflow-hidden">
                                 {f.image ? (
                                     <img src={f.image} alt={f.name} className="w-full h-full object-cover" />
                                 ) : (
-                                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-accent/10">
+                                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-transparent">
                                         <MdRestaurant className="text-2xl text-primary/40" />
                                     </div>
                                 )}
@@ -200,17 +200,17 @@ export default function ManageFoods() {
                             <div className="p-3">
                                 <div className="flex items-center justify-between mb-1">
                                     <h3 className="font-semibold text-text text-sm">{f.name}</h3>
-                                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${f.isAvailable ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${f.isAvailable ? 'bg-green-500/10 text-green-600' : 'bg-red-500/10 text-red-600'}`}>
                                         {f.isAvailable ? 'Available' : 'Unavailable'}
                                     </span>
                                 </div>
                                 <p className="text-primary font-bold mb-1">₹{f.price}</p>
                                 {f.category && <p className="text-text-muted text-xs mb-2">{f.category}</p>}
                                 <div className="flex items-center gap-2">
-                                    <button onClick={() => handleEdit(f)} className="flex-1 py-1 bg-blue-50 text-blue-600 rounded-lg text-xs font-semibold hover:bg-blue-100 cursor-pointer border-none flex items-center justify-center gap-1">
+                                    <button onClick={() => handleEdit(f)} className="flex-1 py-1 bg-blue-500/10 text-blue-500 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-blue-500 hover:text-white transition-all cursor-pointer border-none flex items-center justify-center gap-1">
                                         <FiEdit2 className="text-xs" /> Edit
                                     </button>
-                                    <button onClick={() => handleDelete(f._id)} className="flex-1 py-1 bg-red-50 text-red-600 rounded-lg text-xs font-semibold hover:bg-red-100 cursor-pointer border-none flex items-center justify-center gap-1">
+                                    <button onClick={() => handleDelete(f._id)} className="flex-1 py-1 bg-red-500/10 text-red-500 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-red-500 hover:text-white transition-all cursor-pointer border-none flex items-center justify-center gap-1">
                                         <FiTrash2 className="text-xs" /> Delete
                                     </button>
                                 </div>

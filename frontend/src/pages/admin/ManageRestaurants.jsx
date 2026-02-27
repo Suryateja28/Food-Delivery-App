@@ -92,8 +92,8 @@ export default function ManageRestaurants() {
 
             {/* Form Modal */}
             {showForm && (
-                <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-2xl w-full max-w-lg p-6 shadow-2xl">
+                <div className="fixed inset-0 bg-surface/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                    <div className="bg-card rounded-2xl w-full max-w-lg p-6 shadow-2xl border border-border">
                         <div className="flex items-center justify-between mb-4">
                             <h2 className="text-lg font-bold text-text">{editing ? 'Edit Restaurant' : 'Add Restaurant'}</h2>
                             <button onClick={resetForm} className="text-text-muted hover:text-text cursor-pointer border-none bg-transparent"><FiX className="text-xl" /></button>
@@ -104,7 +104,7 @@ export default function ManageRestaurants() {
                                 <input
                                     type="text" placeholder="Restaurant Name" required
                                     value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
-                                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                    className="w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
                                 />
                             </div>
 
@@ -120,7 +120,7 @@ export default function ManageRestaurants() {
                                     <input
                                         type="text" placeholder="Or paste Image URL"
                                         value={form.image} onChange={e => setForm({ ...form, image: e.target.value })}
-                                        className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                        className="w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
                                     />
                                 </div>
                             </div>
@@ -130,7 +130,7 @@ export default function ManageRestaurants() {
                                 <textarea
                                     placeholder="Description" rows={2}
                                     value={form.description} onChange={e => setForm({ ...form, description: e.target.value })}
-                                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                                    className="w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
                                 />
                             </div>
 
@@ -139,7 +139,7 @@ export default function ManageRestaurants() {
                                 <input
                                     type="text" placeholder="Address"
                                     value={form.address} onChange={e => setForm({ ...form, address: e.target.value })}
-                                    className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                    className="w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
                                 />
                             </div>
 
@@ -164,12 +164,12 @@ export default function ManageRestaurants() {
             {/* Restaurant List */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {restaurants.map(r => (
-                    <div key={r._id} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                        <div className="h-36 bg-surface-dark overflow-hidden">
+                    <div key={r._id} className="bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-border">
+                        <div className="h-36 bg-surface-soft overflow-hidden">
                             {r.image ? (
                                 <img src={r.image} alt={r.name} className="w-full h-full object-cover" />
                             ) : (
-                                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-accent/10">
+                                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-transparent">
                                     <MdRestaurant className="text-3xl text-primary/40" />
                                 </div>
                             )}
@@ -177,7 +177,7 @@ export default function ManageRestaurants() {
                         <div className="p-4">
                             <div className="flex items-center justify-between mb-1">
                                 <h3 className="font-bold text-text">{r.name}</h3>
-                                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${r.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${r.isActive ? 'bg-green-500/10 text-green-600' : 'bg-red-500/10 text-red-600'}`}>
                                     {r.isActive ? 'Active' : 'Inactive'}
                                 </span>
                             </div>
@@ -185,14 +185,14 @@ export default function ManageRestaurants() {
                             <div className="flex items-center gap-2">
                                 <Link
                                     to={`/admin/restaurants/${r._id}/foods`}
-                                    className="flex-1 text-center py-1.5 bg-accent/10 text-accent font-semibold rounded-lg text-xs hover:bg-accent hover:text-white transition-all no-underline"
+                                    className="flex-1 text-center py-1.5 bg-surface-soft text-text font-semibold rounded-lg text-xs hover:bg-primary hover:text-white transition-all no-underline border border-border"
                                 >
                                     Manage Menu
                                 </Link>
-                                <button onClick={() => handleEdit(r)} className="p-1.5 rounded-lg hover:bg-blue-50 text-blue-500 cursor-pointer border-none bg-transparent">
+                                <button onClick={() => handleEdit(r)} className="p-1.5 rounded-lg hover:bg-blue-500/10 text-blue-500 cursor-pointer border-none bg-transparent">
                                     <FiEdit2 className="text-sm" />
                                 </button>
-                                <button onClick={() => handleDelete(r._id)} className="p-1.5 rounded-lg hover:bg-red-50 text-red-500 cursor-pointer border-none bg-transparent">
+                                <button onClick={() => handleDelete(r._id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-red-500 cursor-pointer border-none bg-transparent">
                                     <FiTrash2 className="text-sm" />
                                 </button>
                             </div>

@@ -30,10 +30,10 @@ export default function AdminLogin() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-secondary via-secondary-light to-secondary px-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
+        <div className="min-h-screen flex items-center justify-center bg-surface px-4 transition-colors duration-300">
+            <div className="bg-card rounded-2xl shadow-2xl w-full max-w-md p-8 border border-border">
                 <div className="text-center mb-8">
-                    <div className="inline-flex items-center justify-center w-16 h-16 bg-secondary rounded-2xl mb-4">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-surface-soft rounded-2xl mb-4">
                         <MdRestaurant className="text-primary text-3xl" />
                     </div>
                     <h1 className="text-2xl font-bold text-text">Admin Login</h1>
@@ -48,7 +48,7 @@ export default function AdminLogin() {
                             value={email}
                             onChange={e => setEmail(e.target.value)}
                             required
-                            className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm"
+                            className="w-full px-4 py-2.5 bg-surface border border-border rounded-lg text-text focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm"
                             placeholder="admin@zomatopro.com"
                         />
                     </div>
@@ -59,19 +59,20 @@ export default function AdminLogin() {
                             value={password}
                             onChange={e => setPassword(e.target.value)}
                             required
-                            className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm"
+                            className="w-full px-4 py-2.5 bg-surface border border-border rounded-lg text-text focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm"
                             placeholder="••••••••"
                         />
                     </div>
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-2.5 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-all disabled:opacity-50 cursor-pointer text-sm border-none"
+                        className="w-full py-2.5 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-all disabled:opacity-50 cursor-pointer text-sm border-none shadow-lg shadow-primary/20"
                     >
                         {loading ? 'Signing in...' : 'Admin Sign In'}
                     </button>
                 </form>
             </div>
         </div>
+
     );
 }

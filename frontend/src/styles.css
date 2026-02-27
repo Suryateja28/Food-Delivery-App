@@ -4,32 +4,61 @@
   --color-primary: #e23744;
   --color-primary-dark: #cb202d;
   --color-primary-light: #ff6b7a;
-  --color-secondary: #1c1c2e;
-  --color-secondary-light: #2d2d44;
-  --color-accent: #fc8019;
-  --color-accent-light: #ffb74d;
-  --color-surface: #ffffff;
-  --color-surface-dark: #f8f8f8;
-  --color-surface-hover: #f0f0f0;
-  --color-text: #171a29;
-  --color-text-light: #7e808c;
-  --color-text-muted: #93959f;
-  --color-success: #48c479;
-  --color-warning: #f0ad4e;
-  --color-danger: #e23744;
-  --color-border: #e8e8e8;
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-soft: var(--surface-soft);
+  --color-text: var(--text-base);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border-color);
+  --color-card: var(--card-bg);
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-eatsure-green: #279b47;
+}
+
+:root {
+  --surface: #f9fafb;
+  --surface-hover: #f3f4f6;
+  --surface-soft: rgba(0, 0, 0, 0.05);
+  --text-base: #111827;
+  --text-muted: #4b5563;
+  --border-color: #e5e7eb;
+  --card-bg: #ffffff;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  --surface: #0a0b0d;
+  --surface-hover: #1c1c2e;
+  --surface-soft: rgba(255, 255, 255, 0.05);
+  --text-base: #f8f8f8;
+  --text-muted: #9ca3af;
+  --border-color: #1f2937;
+  --card-bg: #121417;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-surface-dark);
-  color: var(--color-text);
+  background-color: var(--surface);
+  color: var(--text-base);
   margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Scrollbar styling */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #f1f1f1; }
-::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #aaa; }
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

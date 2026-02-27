@@ -31,8 +31,8 @@ export default function Register() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-white to-accent/5 px-4">
-            <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-8">
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-surface to-primary/5 px-4 transition-colors duration-300">
+            <div className="bg-card rounded-2xl shadow-xl w-full max-w-md p-8 border border-border">
                 <div className="text-center mb-8">
                     <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
                         <MdRestaurant className="text-primary text-3xl" />
@@ -49,7 +49,7 @@ export default function Register() {
                             value={name}
                             onChange={e => setName(e.target.value)}
                             required
-                            className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm"
+                            className="w-full px-4 py-2.5 border border-border bg-surface-soft rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm text-text"
                             placeholder="Enter your name"
                         />
                     </div>
@@ -60,7 +60,7 @@ export default function Register() {
                             value={email}
                             onChange={e => setEmail(e.target.value)}
                             required
-                            className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm"
+                            className="w-full px-4 py-2.5 border border-border bg-surface-soft rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm text-text"
                             placeholder="Enter your email address"
                         />
                     </div>
@@ -71,7 +71,7 @@ export default function Register() {
                             value={password}
                             onChange={e => setPassword(e.target.value)}
                             required
-                            className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm"
+                            className="w-full px-4 py-2.5 border border-border bg-surface-soft rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm text-text"
                             placeholder="Enter your password"
                         />
                     </div>

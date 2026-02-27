@@ -3,7 +3,7 @@ const FoodItem = require('../models/FoodItem');
 
 exports.createRestaurant = async (req, res) => {
   try {
-    const { name, image, description, address, isActive } = req.body;
+    const { name, image, description, address, isActive } = req.body;  
     const imageUrl = req.file ? req.file.path : image;
     const r = await Restaurant.create({ name, image: imageUrl, description, address, isActive });
     res.status(201).json(r);
